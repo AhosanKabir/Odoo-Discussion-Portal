@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- For breadcrumb -->
+    <template id="portal_my_home_menu_discussions" name="Portal layout : Discussions" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'discussion'" t-attf-class="breadcrumb-item #{'active ' if not channel else ''}">
+                <a t-if="channel" t-attf-href="/my/discussions?{{ keep_query() }}">Discussions</a>
+                <t t-else="">Discussions</t>
+            </li>
+            <li t-if="channel" class="breadcrumb-item active">
+                <t t-out="channel.name"/>
+            </li>
+        </xpath>
+    </template>
+    
+
+    <!-- For menu view in portal home -->
+    <template id="portal_my_home_discussions" name="Portal My Home : Discussions" inherit_id="portal.portal_my_home" customize_show="True" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/meta_portal_discussion_channel/static/img/discussion.png'"/>
+                <t t-set="title">Discussions</t>
+                <t t-set="url" t-value="'/my/discussions'"/>
+                <t t-set="text">View and join your discussion channels</t>
+                <t t-set="placeholder_count" t-value="'channel_count'"/>
+            </t>
+        </div>
+    </template>
+
+    <!-- Main discussions list template -->
+    <template id="portal_my_discussions" name="My Portal: Discussions">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Discussions</t>
+            </t>
+            
+            <div class="container mt-4 o_portal_discussions">
+                <div class="discussion-stats">
+                    <div class="stat-item d-flex align-items-center">
+                        <i class="fa fa-comments text-primary"></i>
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <div class="stat-number" t-esc="len(channels)"/>
+                            <div class="stat-label">Available Channels</div>
+                        </div>
+                    </div>
+                    <div class="stat-item d-flex align-items-center">
+                        <i class="fa fa-users text-success"></i>
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <div class="stat-number" t-esc="sum(len(ch.channel_member_ids) for ch in channels)"/>
+                            <div class="stat-label">Total Members</div>
+                        </div>
+                    </div>
+                </div>
+
+                <t t-if="not grouped_channels">
+                    <div class="no-discussions-placeholder">
+                        <div class="placeholder-icon">
+                            <i class="fa fa-comments"></i>
+                        </div>
+                        <h4 class="text-muted">No Discussions Available</h4>
+                        <p>You don't have access to any discussion channels yet.</p>
+                        <hr/>
+                        <p class="mb-0">Contact your administrator to get access to discussion channels.</p>
+                    </div>
+                </t>
+                <t t-else="" t-call="portal.portal_table">
+                    <thead>
+                        <tr class="active">
+                            <th class="text-start">
+                                <span role="img" aria-label="Channel" title="Channel">💬</span>
+                                Channel Name
+                            </th>
+                            <th class="text-center">Description</th>
+                            <th class="text-center">Members</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="grouped_channels" t-as="channels_group">
+                            <t t-foreach="channels_group" t-as="channel">
+                                <tr class="discussion-item">
+                                    <td class="text-start">
+                                        <div class="d-flex align-items-center">
+                                            <span class="channel-type-indicator public"></span>
+                                            <div>
+                                                <a t-attf-href="/my/discussions/#{channel.id}" class="channel-name">
+                                                    <strong t-esc="channel.name"/>
+                                                </a>
+                                                <small class="text-muted d-block">
+                                                    <i class="fa fa-users me-1"></i>Public Channel
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-esc="channel.description or 'No description'" class="channel-description"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge member-count channel-badge">
+                                            <t t-esc="len(channel.channel_member_ids)"/> members
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a t-attf-href="/my/discussions/#{channel.id}" 
+                                            class="btn btn-md btn-primary join-btn">
+                                            <i class="fa fa-comments me-1"></i>Join Discussion
+                                        </a>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </t>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>

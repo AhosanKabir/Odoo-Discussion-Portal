@@ -1,0 +1,173 @@
+
+.o_portal_discussions .discussion-item {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.o_portal_discussions .discussion-item:hover {
+    background-color: #f8f9fa;
+    border-left-color: #007bff;
+    transform: translateX(2px);
+}
+
+.o_portal_discussions .channel-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+}
+
+.o_portal_discussions .channel-name {
+    font-weight: 600;
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.o_portal_discussions .channel-name:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+.o_portal_discussions .channel-description {
+    color: #6c757d;
+    font-size: 0.875rem;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_portal_discussions .member-count {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    border: none;
+}
+
+.o_portal_discussions .last-activity {
+    font-size: 0.8rem;
+    color: #868e96;
+}
+
+.o_portal_discussions .join-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.o_portal_discussions .join-btn:hover {
+    background: linear-gradient(135deg, #218838, #1ea379);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.discussion-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.discussion-stats .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.discussion-stats .stat-number {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #007bff;
+}
+
+.discussion-stats .stat-label {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.no-discussions-placeholder {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6c757d;
+}
+
+.no-discussions-placeholder .placeholder-icon {
+    font-size: 4rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+}
+
+.channel-type-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.channel-type-indicator.public {
+    background-color: #28a745;
+}
+
+.channel-type-indicator.private {
+    background-color: #ffc107;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+    .o_portal_discussions .table-responsive table {
+        font-size: 0.875rem;
+    }
+    
+    .o_portal_discussions .channel-description {
+        display: none;
+    }
+    
+    .discussion-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .discussion-stats .stat-item {
+        justify-content: center;
+    }
+}
+
+/* Loading states */
+.loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Custom scrollbar */
+.o_portal_discussions .table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.o_portal_discussions .table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.o_portal_discussions .table-responsive::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.o_portal_discussions .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
